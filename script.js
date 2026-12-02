@@ -1,3 +1,4 @@
+console.log('curiosidade matou o gato, pq ta abrindo isso aq?');
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
