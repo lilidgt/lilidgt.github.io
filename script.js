@@ -94,6 +94,14 @@ document.querySelectorAll('.btn, .card, .feature, .next').forEach(b => b.addEven
 document.querySelectorAll('.cl').forEach(e => e.addEventListener('click', () => sound.play('nuvem')));
 document.querySelector('.sun')?.addEventListener('click', () => sound.play('sol'));
 
+// Skills: no celular, tocar mostra onde cada uma foi usada
+document.querySelectorAll('button.chip').forEach(b => b.addEventListener('click', () => {
+  const was = b.classList.contains('open');
+  document.querySelectorAll('button.chip.open').forEach(x => x.classList.remove('open'));
+  if (!was) { b.classList.add('open'); sound.play('clique'); }
+}));
+document.addEventListener('click', e => { if (!e.target.closest('button.chip')) document.querySelectorAll('button.chip.open').forEach(x => x.classList.remove('open')); });
+
 // Pato: muda de humor e pula ao clicar
 const moods = ['feliz', 'sono', 'bravo', 'calmo'];
 document.querySelectorAll('.duckbtn').forEach(b => {
